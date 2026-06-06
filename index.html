@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>掌龙量化 | 黑金风控技术文档</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #030303;
+            background-image: radial-gradient(circle at 15% 30%, rgba(212, 175, 55, 0.03) 0%, #030303 90%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #e6e6e6;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8860b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* 黑金装饰条 */
+        .gold-border {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 1px 0 rgba(212, 175, 55, 0.1);
+        }
+
+        /* 头部区域 */
+        .hero {
+            text-align: center;
+            padding: 2rem 0 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid;
+            border-image: linear-gradient(90deg, #d4af37, #7a5c1a, #d4af37) 1;
+            border-bottom-style: solid;
+            border-bottom-width: 2px;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 20%, #f5e7b2 50%, #d4af37 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+        .hero .sub {
+            font-size: 1rem;
+            color: #b8a66b;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 400;
+            margin-top: 0.25rem;
+        }
+        .version-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #d4af37;
+            margin-top: 1rem;
+        }
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            background: #0b0b0b;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(2px);
+        }
+        .contact-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #cfc9b0;
+        }
+        .contact-bar .gold {
+            color: #d4af37;
+            font-weight: 500;
+        }
+        .contact-bar a {
+            color: #d4af37;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+        }
+        .contact-bar a:hover {
+            color: #ffdf80;
+            border-bottom-color: #d4af37;
+        }
+
+        /* 目录导航 - 黑金卡片 */
+        .toc {
+            background: #0c0c0c;
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 2.5rem;
+            border: 1px solid #2a2418;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+        .toc h3 {
+            color: #d4af37;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #d4af37;
+            padding-left: 1rem;
+        }
+        .toc-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.8rem;
+        }
+        .toc a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .toc a:hover {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* 章节卡片 */
+        section {
+            background: #0a0a0a;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        section:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            background: linear-gradient(135deg, #fff, #e2ca7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 5px solid #d4af37;
+            padding-left: 1rem;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            color: #f3e5ab;
+        }
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.6rem;
+            color: #c9b36b;
+        }
+        .gold-text {
+            color: #d4af37;
+        }
+        .badge-warning {
+            background: rgba(212, 175, 55, 0.12);
+            border-left: 4px solid #d4af37;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            background: #0e0e0e;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        th {
+            background: #1a170f;
+            color: #d4af37;
+            font-weight: 600;
+            padding: 12px 12px;
+            border-bottom: 1px solid #3a321f;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #222;
+            color: #e0e0e0;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        ul, ol {
+            margin: 0.75rem 0 0.75rem 1.5rem;
+        }
+        li {
+            margin: 0.5rem 0;
+        }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #1f1b10;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #e6c97e;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 1rem 0;
+        }
+        .template-box {
+            background: #11100b;
+            border: 1px dashed #d4af37;
+            border-radius: 20px;
+            padding: 1.2rem;
+            font-family: monospace;
+            margin: 1rem 0;
+        }
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            font-size: 0.8rem;
+            color: #7a6b48;
+        }
+        .gold-button {
+            background: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            transition: 0.2s;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            section {
+                padding: 1.2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 黑金头部 -->
+    <div class="hero">
+        <h1>⚡ 掌龙算法量化 CTA 策略 ⚡</h1>
+        <div class="sub">DRAGON QUANT · 风控技术文档</div>
+        <div class="version-badge">版本 2.1 | 黑金合规架构</div>
+        <div class="contact-bar">
+            <span>📡 风控联系：<strong class="gold">阿雄</strong></span>
+            <span>✉️ 官方邮箱：<a href="mailto:422406246@qq.com">422406246@qq.com</a></span>
+            <span>🔒 顺势量化 · 共振捕猎</span>
+        </div>
+    </div>
+
+    <!-- 快速目录 -->
+    <div class="toc">
+        <h3>📑 内核导航</h3>
+        <div class="toc-grid">
+            <a href="#chap1">· 核心算法原理</a>
+            <a href="#chap2">· 风险管理总纲</a>
+            <a href="#chap3">· 量化仓位管理</a>
+            <a href="#chap4">· 交易执行规范</a>
+            <a href="#chap5">· 交易员心法认知</a>
+            <a href="#appendix">· 策略面板附录</a>
+        </div>
+    </div>
+
+    <!-- 第一章 核心算法 -->
+    <section id="chap1">
+        <h2>第一章：核心算法与基础原理</h2>
+        <h3>1.1 掌龙算法 CTA 趋势策略逻辑</h3>
+        <p>本策略旨在捕捉高确定性单边趋势，实现稳健复利。核心流程融合信号触发、量化机房执行、胜率叠加。</p>
+        <ul>
+            <li><span class="gold-text">❶ 信号触发与首单执行（胜率锁定99%）</span><br>
+            掌龙算法信号软件实时捕捉共振信号，发出明确方向（只做多或只做空）。交易员手动开启第一单，此单胜率锁定99%，<strong>自动追踪止损</strong>，不设止盈止损。止盈依据：支撑压力逐笔减仓，目标价格 ≈ <code>当日ATR × 0.382 ~ 0.618</code>。<br>
+            <em>多账户同步（可选）</em>：若管理1000+账号，可通过专用服务器及交易面板一键同步开单。</li>
+            <li><span class="gold-text">❷ 量化矩阵机房执行（胜率再增99%）</span><br>
+            首单成功后，机房接管剩余订单执行。各账户独立运作，自动完成：<br>
+            → 动态仓位管理（基于波动率+本金计算仓位加权平均值）<br>
+            → 智能风控：最大回撤阈值捕捉，回踩动能识别做市商支撑/阻力<br>
+            → 支撑/阻力位分级加仓。</li>
+            <li><span class="gold-text">❸ 最终胜率</span>：首单99% × 量化增效99% ≈ <strong>98.01%</strong> 胜率无限接近。</li>
+        </ul>
+
+        <h3>1.2 算法警报提示音规则</h3>
+        <ul>
+            <li>🔻 <strong>做空结构警报</strong>：只发“做空”声 → 压力位做空，支撑位减仓，<strong>坚决不做多</strong>。</li>
+            <li>🔺 <strong>做多结构警报</strong>：只发“做多”声 → 支撑位做多，压力位减仓，<strong>坚决不做空</strong>。</li>
+        </ul>
+
+        <h3>1.3 趋势结构判定与执行</h3>
+        <ul>
+            <li><strong>多头趋势</strong>（金叉+利多共振）：仅在支撑位做多，压力位减仓（不做空）。大周期多头结构时，回踩可持有或加多单。</li>
+            <li><strong>空头趋势</strong>：仅在压力位做空，支撑位减仓（不做多）。大周期空头，忽略任何看多信号。</li>
+        </ul>
+    </section>
+
+    <!-- 第二章 风险管理 -->
+    <section id="chap2">
+        <h2>第二章：风险管理总纲</h2>
+        <h3>2.1 绝对禁止交易的情况</h3>
+        <ul>
+            <li><span class="gold-text">时间/状态禁令</span>：每月最后一日/周五收线前、疲劳/饮酒后、重大消息面前2小时（PCE/CPI/非农/降息会议）、大型法定假日前一天。</li>
+            <li><span class="gold-text">市场/心理禁令</span>：主观臆断、赌徒手痒、左侧猜顶底、当日盈利达到<strong>1%</strong>立即停手。</li>
+        </ul>
+        <h3>2.2 每日强制空仓/停止标准</h3>
+        <ul>
+            <li>✔ 盈利达标：0.3%（基础任务）或 1%（上限）</li>
+            <li>✔ 触及目标价/策略止盈位</li>
+            <li>✔ 单笔错误亏损达<strong>5%回撤</strong></li>
+            <li>✔ 重大消息面前2小时</li>
+        </ul>
+        <h3>2.3 带单策略源账号（劣后账号）强制止损标准</h3>
+        <ul>
+            <li>📌 手工单：止损 <strong>20%</strong> 回撤</li>
+            <li>📌 量化单：止损 <strong>30%</strong> 回撤</li>
+            <li>📌 错误单（违反规则）：止损 <strong>5%</strong> 回撤</li>
+        </ul>
+        <h3>2.4 核心交易认知</h3>
+        <div class="badge-warning">
+            「马太效应」本金越雄厚，抗风险越强；财不入急门，急躁=动作变形=被收割。<br>
+            「核心目的」交易黄金不是持有黄金，而是增加美元价值。若只剩仓位，即为最大风险。
+        </div>
+    </section>
+
+    <!-- 第三章 仓位管理 -->
+    <section id="chap3">
+        <h2>第三章：量化仓位管理</h2>
+        <h3>3.1 标准仓位对照表（头仓开仓量）</h3>
+        <table>
+            <thead>
+                <tr><th>账户本金 (US$)</th><th>头仓开仓范围 (手)</th><th>新手训练模式 (首月)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>20,000</td><td>0.01 - 0.03</td><td rowspan="9">统一开仓 0.01 手</td></tr>
+                <tr><td>30,000</td><td>0.01 - 0.04</td></tr>
+                <tr><td>40,000</td><td>0.01 - 0.05</td></tr>
+                <tr><td>50,000</td><td>0.01 - 0.07</td></tr>
+                <tr><td>60,000</td><td>0.01 - 0.08</td></tr>
+                <tr><td>70,000</td><td>0.01 - 0.09</td></tr>
+                <tr><td>80,000</td><td>0.01 - 0.10</td></tr>
+                <tr><td>90,000</td><td>0.01 - 0.12</td></tr>
+                <tr><td>100,000</td><td>0.01 - 0.15</td></tr>
+            </tbody>
+        </table>
+        <p><strong class="gold-text">铁律</strong>：回本后才逐步增加仓位。前期慢即是快，厚积薄发。</p>
+    </section>
+
+    <!-- 第四章 交易执行规范 -->
+    <section id="chap4">
+        <h2>第四章：交易执行规范</h2>
+        <h3>4.1 核心交易原则</h3>
+        <ul>
+            <li>📌 <strong>顺势右侧交易</strong>：算法警报发出信号30分钟后确认方向进场，杜绝左侧猜顶底。</li>
+            <li>📌 每个行情周期（亚/欧/美盘）仅捕捉2-3次确定性机会，其余时间空仓。</li>
+            <li>📌 持仓周期约2小时，时间到主动空仓，重新评估新机会。</li>
+            <li>📌 <strong>不吃隔夜饭</strong>：当日信号当日做完。亚盘信号不留欧盘，欧盘不留美盘，美盘不留亚盘。各时区流动性不同，信号独立。</li>
+        </ul>
+        <h3>4.2 时区划分与交易时间</h3>
+        <table>
+            <thead><tr><th>时区</th><th>交易时间 (北京时间)</th><th>颜色标识</th><th>关键规则</th></tr></thead>
+            <tbody>
+                <tr><td>亚洲盘</td><td>06:05 - 10:30</td><td>🟢 绿色</td><td>信号仅此时段有效</td></tr>
+                <tr><td>欧洲盘</td><td>14:00 - 17:30</td><td>🟠 橙色</td><td>欧盘突破亚盘区间或形成吞没，量化跟随</td></tr>
+                <tr><td>美国盘</td><td>20:00 - 22:30</td><td>🔴 红色</td><td>警惕金十数据假突破</td></tr>
+            </tbody>
+        </table>
+        <p><strong>时区切换规则</strong>：新时区开始前必须提前1小时空仓等待。美盘开始前欧盘结束，不论仓位盈亏一律平仓，等待美盘新信号。</p>
+        
+        <h3>4.3 进场信号确认流程</h3>
+        <ol>
+            <li>主信号：掌龙算法警报（30分钟K线级别）。</li>
+            <li>确认：切换至15分钟周期，确认K线形成<strong>看涨/看跌吞没形态</strong>，未形成绝不进场。</li>
+            <li>趋势共振（可选）：4H/1H/15M 金叉/死叉共振。</li>
+            <li>结构判定：只做结构方向对应的单子，忽略反向信号。</li>
+        </ol>
+
+        <h3>4.4 开仓前强制填写并发布（二级风控）</h3>
+        <div class="template-box">
+            <strong>📋 【开仓报备模板】</strong><br>
+            1. 开仓价格：______<br>
+            2. 进场时间：______<br>
+            3. 开仓头仓手数：______ 手<br>
+            4. 方向：（多/空）<br>
+            5. 进场原因：□算法信号(30m) □支撑/阻力突破 □金叉/死叉共振(级别__) □吞没形态(15m) □BOS突破 □其他____<br>
+            <span style="font-size:0.8rem; color:#b8860b;">⚠️ 未按规则、无明确信号开仓 = 赌博，风控师无法干预，亏损自担。</span>
+        </div>
+    </section>
+
+    <!-- 第五章 交易员必备认知 -->
+    <section id="chap5">
+        <h2>第五章：交易员必备认知与心法</h2>
+        <h3>5.1 概率论与交易系统本质</h3>
+        <ul>
+            <li>📊 数学期望 → 每日平均收益（交易系统核心）</li>
+            <li>📉 方差 → 回撤与仓位管理</li>
+            <li>🎲 大数定律 → 一致性执行获得高胜率样本</li>
+            <li>🎯 条件概率 → 入场规则（形态+金叉死叉+消息过滤）</li>
+            <li>🧠 贝叶斯推断 → 趋势跟踪+仓位更新</li>
+        </ul>
+        <h3>5.2 高维认知：空仓是顶级防御</h3>
+        <p>低质量行情下的空仓 = 风控；没有机会时不出手 = 专业。交易员是「天天等待筛选，只在极致盈亏比扣动扳机」的人。今日无单不是失败，是避开噪音陷阱，节省试错成本。</p>
+        <h3>5.3 如何克服手痒与“硬做”</h3>
+        <ul>
+            <li>离盘面，近生活：无机会时工作、陪家人、阅读、运动。</li>
+            <li>“会停”才是成熟：系统无信号→停；盈亏比不佳→停；情绪烦躁→停。</li>
+        </ul>
+        <div class="badge-warning">
+            🐊 <strong>鳄鱼捕猎哲学</strong>：潜伏——等待最确定瞬间——闪电出击（2小时内完成）——吃完即走，继续潜伏。
+        </div>
+    </section>
+
+    <!-- 附录 策略面板 -->
+    <section id="appendix">
+        <h2>附录：超级量化面板支持策略</h2>
+        <p>本系统量化面板可灵活组合以下策略（交易所风控合规内）：</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 0.5rem; margin-top: 1rem;">
+            <span>🔹 一单一结追踪止盈止损</span> <span>🔹 双向对冲总盈利追踪</span> <span>🔹 单边趋势追踪加仓</span>
+            <span>🔹 拨头皮策略</span> <span>🔹 马丁策略(顺/逆)</span> <span>🔹 金字塔策略</span>
+            <span>🔹 海龟策略</span> <span>🔹 多策略组合</span> <span>🔹 多空突破策略</span>
+            <span>🔹 挂单策略</span> <span>🔹 超短线策略</span> <span>🔹 均价追踪策略</span>
+        </div>
+        <hr>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">📌 所有手工/量化单必须遵循强制止损及风控表，严守纪律。信号只认30分钟+15分钟吞没确认，勿留隔夜信号。</p>
+        <p style="font-size: 0.85rem;">⚠️ 特朗普画K线时代，务必等待信号后<strong>30分钟再进场</strong>，右侧交易，每轮2小时后主动空仓观察新机会。</p>
+    </section>
+
+    <!-- 额外风控提醒 + 联系方式强化 -->
+    <div style="background: #0a0804; border-radius: 24px; padding: 1.5rem; margin-top: 1rem; text-align: center; border: 1px solid #4a3e28;">
+        <p style="color:#d4af37; font-weight: 500;">⚡ 纪律是交易员唯一的护身符 ⚡</p>
+        <p style="font-size: 0.9rem;">执行标准，养好一个信号 = 10000个账号跟随。摒弃主观臆断，只做高概率共振事件。</p>
+        <p style="margin-top: 0.8rem;">📞 风控协同 · 阿雄｜实时辅助二级风控 ｜ 唯有规则内的仓位可获得护航</p>
+        <p>✉️ 联系邮箱：<a href="mailto:422406246@qq.com" style="color:#e6c97a;">422406246@qq.com</a> &nbsp;|&nbsp; 所有交易员务必开仓前报备群内</p>
+    </div>
+
+    <footer>
+        <p>© 掌龙量化训练风控体系 | 黑金技术文档 2.1 | 本手册仅限内部执行，顺势而为，复利增长</p>
+        <p style="margin-top: 0.5rem;">“低质量空仓不是浪费，是风控；没有信号的不出手，是专业”</p>
+    </footer>
+</div>
+</body>
+</html>
